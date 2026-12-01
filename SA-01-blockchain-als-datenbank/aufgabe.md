@@ -27,9 +27,9 @@ Satz.
 zwei weiteren Felder dieses Blocks müssen danach neu berechnet werden, und
 warum folgt daraus, dass auch Block 2 nicht mehr passt? Zeichne die
 Abhängigkeitskette als Pfeile.
--Es wird die Nonce und Hash neu berechent, weil sich der gesamte Block- Inhalt sich ändert. Dann passt von Block 2 nicht mehr: Block 2 verweist noch nicht auf den neuen Block 3, sondern auf dessen ursprünglichen Hash. 
+-Nach der Änderung von prev_hash werden nonce und hash von Block 3 neu berechnet, weil sich der gesamte Block- Inhalt sich ändert. Block 2 passt danach weiterhin, denn Block 2 zeigt nicht auf Block 3, sondern auf Block 1. Sein Hash bleibt unverändert. 
 -Abhängigkeitskette:
-prev_hash von Block 3 → Nonce von Block 3 → Hash von Block 3 → Block 2
+neuer prev_hash von Block 3 → neue nonce von Block 3 → neuer hash von Block 3
 
 **c)** In einer relationalen Tabelle ändert ein `UPDATE` genau eine Zeile.
 Erkläre in zwei bis drei Sätzen, warum in dieser Kette ein `UPDATE` auf
@@ -87,7 +87,8 @@ nutzt.
 **c)** Ein Angreifer kontrolliert 30 % der Rechenleistung. Erkläre, warum eine
 Transaktion mit sechs Bestätigungen für ihn praktisch unumkehrbar ist — und
 welche Bedingung sich ändert, wenn er 51 % erreicht.
--
+-Da kannd er Angreifer eine alternative Kette nur selten schneller bauen als alle anderen Teilnehmer.  Nach sechs darauf folgenden Blöcken wird die ursprüngliche Transaktion als sehr sicher bestätigt, weil eine andere Kette dafür deutlich unwahrscheinlicher ist.
+-Änderung: Der Angreifer kann über die Mehrheit der Rechenleistung verfügen und damit eine längere alternative Kette erzeugen. Dann könnte er die Originalkette zeitweise ersetzen und eine schon bestätigte Transaktion rückgängig machen.
 ---
 
 ## Hinweise zur Abgabe
